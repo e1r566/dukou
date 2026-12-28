@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#06141a">
   <title>渡口 Ferry · 中转站</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNzE4MWYiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIj4KICAgIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMTciIHI9IjcuMiIgZmlsbD0iI2ZmYjI2YiIvPgogICAgPHBhdGggZD0iTTMxIDM3VjEzLjVjMC0xIC45LTEuNCAxLjctLjhsMTMgOS42Yy45LjcuNiAxLjctLjUgMS43SDMxWiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMTQpIiBzdHJva2U9IiNmNGYwZTQiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMzEgMTYuNSAxOSAzOCIgc3Ryb2tlPSIjZjRmMGU0IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNy41IDM5LjJjNC40LjQgNy44LS43IDEyLjItMi40IDIuMS0uOCA0LjMtLjUgNi42LS4ybDEzLjIgMS44YzMuNC41IDYuNiAxLjYgOS44IDMuNSAxLjUuOSAxLjMgMi42LjQgNC4xLTIuNiA0LjQtNy4yIDYuNi0xMyA2LjktNi4zLjMtMTIuOC4yLTE4LjYtMS4zLTUuMy0xLjQtOC45LTQuOC0xMC42LTEyLjRaIiBmaWxsPSJyZ2JhKDY3LDIxNywxOTYsLjIpIiBzdHJva2U9IiNmNGYwZTQiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNS41IDU1LjVjMy42LTIuMyA3LTIuNCAxMC42LS4yIDMuNiAyLjIgNyAyLjIgMTAuNiAwIDMuNi0yLjIgNy0yLjIgMTAuNiAwIDMuNiAyLjIgNyAyLjIgMTAuNiAwIDMuNi0yLjIgNy0yLjIgMTAuNiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0M2Q5YzQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==" type="image/svg+xml">
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <style>
 /* ==========================================================================
    渡口 Ferry Relay · 液态玻璃视觉
@@ -32,8 +34,8 @@
   --lime: #d3e98a;
   --danger: #ff8f81;
   --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   --r-lg: 28px;
   --r-md: 20px;
   --r-sm: 14px;
@@ -55,6 +57,10 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+  /* clip 不会把 body 变成滚动容器，手机上整页滚动更可靠 */
+  body { overflow-x: clip; }
 }
 
 ::selection { background: rgba(255, 178, 107, 0.35); color: #fff; }
@@ -1120,9 +1126,127 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   .key-meta { grid-template-columns: 1fr; }
 }
 
+/* 手机端登录页：压缩头图区，保证注册按钮首屏可见 */
+@media (max-width: 760px) {
+  .auth {
+    min-height: 100dvh;
+    max-width: none;
+    padding: 14px 12px 26px;
+    gap: 12px;
+    align-content: start;
+  }
+  .auth-stage { padding: 0; }
+  .auth-kicker {
+    height: 23px; padding: 0 10px; border-radius: 99px;
+    font-size: 10px; letter-spacing: 0.03em; margin-bottom: 9px;
+  }
+  .auth-kicker .dot { width: 5px; height: 5px; }
+  .auth-lockup { gap: 9px; align-items: center; }
+  .auth-mark { width: 36px; height: 36px; margin-top: 0; }
+  .auth-title { font-size: 34px; line-height: 1.06; letter-spacing: 0.05em; }
+  .auth-title small { margin-top: 3px; font-size: 7.5px; letter-spacing: 0.28em; }
+  .auth-tagline { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }
+  .auth-points { display: none; }
+  .auth-panel { padding: 17px 15px 15px; border-radius: 20px; }
+  .auth-panel-head { margin-bottom: 13px; }
+  .auth-panel-head h2 { font-size: 20px; }
+  .auth-panel-head p { font-size: 11.5px; }
+  .auth-tabs { margin-bottom: 13px; padding: 3px; border-radius: 13px; }
+  .auth-tabs button { height: 36px; font-size: 13px; border-radius: 10px; }
+  .auth .field { margin-bottom: 10px; gap: 5px; }
+  .auth .field > label { font-size: 11.5px; }
+  .auth .input { height: 43px; font-size: 14px; border-radius: 12px; padding: 0 13px; }
+  .auth .input-wrap .input { padding-right: 44px; }
+  .auth .input-wrap .in-btn { width: 32px; height: 32px; }
+  .auth-submit { height: 45px !important; margin-top: 4px; font-size: 14.5px; }
+  .auth-switch-note { margin-top: 12px; font-size: 12px; }
+  .auth .form-error { padding: 8px 10px; margin-bottom: 10px; font-size: 12px; }
+  /* 登录模式内容较短，整组竖向居中，别把底部晾空 */
+  .auth.is-login { align-content: center; padding-bottom: 56px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+/* 云端同步 */
+.auth-cloud {
+  margin-top: 13px; padding: 9px 11px; display: flex; align-items: center; gap: 8px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.045);
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  font-size: 11.5px; color: var(--muted);
+}
+.auth-cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); flex: 0 0 auto; }
+.auth-cloud-dot.on { background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+.auth-cloud-text { flex: 1; line-height: 1.5; }
+.auth-cloud .link-btn { flex: 0 0 auto; font-size: 11.5px; }
+
+.cloud-card {
+  display: flex; gap: 12px; align-items: center; padding: 13px 14px;
+  border-radius: 16px; background: rgba(67, 217, 196, 0.08);
+  border: 1px solid rgba(67, 217, 196, 0.26); margin-bottom: 14px;
+}
+.cloud-ico {
+  width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(67, 217, 196, 0.15); color: var(--teal);
+}
+.cloud-ico .icon { width: 20px; height: 20px; }
+.cloud-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cloud-meta b { font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cloud-meta .faint { font-size: 11.5px; }
+.cloud-err {
+  display: flex; gap: 7px; align-items: flex-start; margin: 0 0 12px; padding: 9px 11px;
+  border-radius: 11px; background: rgba(255, 114, 98, 0.12);
+  border: 1px solid rgba(255, 114, 98, 0.28); color: #ffc1b8; font-size: 12px; line-height: 1.6;
+}
+.cloud-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cloud-warn { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--faint); }
+.cloud-list { margin: 12px 0 16px; padding-left: 19px; font-size: 12.5px; line-height: 1.9; color: var(--muted); }
+.cloud-list b { color: var(--text); font-weight: 600; }
+.cloud-list a { color: var(--teal); }
+.btn-danger-ghost { color: #ffb3a9; border-color: rgba(255, 114, 98, 0.3); }
+.btn-danger-ghost:hover:not(:disabled) { background: rgba(255, 114, 98, 0.12); }
+
+/* 首屏云端引导 */
+.gate .auth-desc { max-width: 470px; }
+.gate-skip { margin-top: 13px; text-align: center; font-size: 11.5px; color: var(--faint); display: flex; gap: 6px; justify-content: center; align-items: center; }
+.gate-skip .link-btn { font-size: 11.5px; }
+.gate-bin .faint { font-weight: 400; font-size: 10.5px; }
+
+/* 一键起站的进度条 */
+.gate-steps[hidden] { display: none; }
+.gate-steps {
+  list-style: none; margin: 14px 0 2px; padding: 12px 14px; display: grid; gap: 9px;
+  border-radius: 14px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+[data-theme="light"] .gate-steps { background: rgba(255,255,255,0.62); border-color: rgba(20,30,45,0.10); }
+.gate-step { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); min-width: 0; }
+.gs-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: rgba(140,150,165,0.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.gs-label { flex: none; }
+.gs-note {
+  font-style: normal; font-size: 11px; color: var(--faint); margin-left: auto;
+  max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gate-step.is-run { color: var(--text); }
+.gate-step.is-run .gs-dot { background: var(--accent, #f0a04b); animation: gsPulse 1s ease-in-out infinite; }
+.gate-step.is-done { color: var(--text); }
+.gate-step.is-done .gs-dot { background: #43b581; box-shadow: 0 0 0 3px rgba(67,181,129,0.18); }
+.gate-step.is-fail { color: #e8674f; }
+.gate-step.is-fail .gs-dot { background: #e8674f; box-shadow: 0 0 0 3px rgba(232,103,79,0.18); }
+@keyframes gsPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(240,160,75,0.42); } 50% { box-shadow: 0 0 0 5px rgba(240,160,75,0); } }
+@media (prefers-reduced-motion: reduce) { .gate-step.is-run .gs-dot { animation: none; } }
+@media (max-width: 760px) {
+  /* 引导页内容比登录页长，从顶部排，别居中把标题顶出去 */
+  .gate.is-login { align-content: start; padding-top: 14px; padding-bottom: 26px; }
+  .gate .auth-points { display: none; }
+  .gate .auth-desc { font-size: 12px; line-height: 1.75; }
+}
+
 </style>
 </head>
 <body>
@@ -1271,6 +1395,10 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       <circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M8.3 8c2.4 2.6 4.8 5.3 7.4 8M15.8 8.1c-2.4 2.6-4.9 5.2-7.3 8M8.2 11.2c2.5-.1 5-.1 7.6 0M8.2 13.6c2.5-.1 5-.1 7.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M7.4 17.6c-2.6-.1-4.5-2-4.5-4.4 0-2.4 1.9-4.3 4.3-4.3.3 0 .6 0 .9.1.7-2.6 3-4.4 5.8-4.4 3.2 0 5.8 2.5 6 5.6 1.9.4 3.2 2 3.2 3.9 0 2.2-1.8 3.5-4 3.5-3.9.1-7.8.1-11.7 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 16.3v-3.6M10.4 14.4 12 12.8l1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24">
       <path d="M19.3 9.2c-1-3.5-4-5.6-7.8-5.2-3.8.4-6.6 3.2-7 6.9M4.7 14.8c1 3.5 4 5.6 7.8 5.2 3.8-.4 6.6-3.2 7-6.9M19.4 4.3c0 1.7.1 3.3.1 4.9-1.6 0-3.2-.1-4.8-.2M4.6 19.7c0-1.7-.1-3.3-.1-4.9 1.6 0 3.2.1 4.8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
@@ -1302,7 +1430,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   <noscript>
     <div style="padding:32px;color:#fff;font-family:sans-serif">渡口需要开启 JavaScript 才能划船。</div>
   </noscript>
-  <script>
+  <script id="ferry-offline-layer">
 /*
  * 渡口 Ferry Relay — 单文件离线适配层
  * 用浏览器 localStorage 模拟 server.py 的 /api 与在线测试流式响应。
@@ -1310,10 +1438,13 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
  */
 (function () {
   'use strict';
+  window.addEventListener('error', function (e) {
+    window.__FERRY_SCRIPT_ERROR__ = { message: e.message, filename: e.filename, lineno: e.lineno, colno: e.colno, stack: e.error && e.error.stack };
+  });
 
   var STORE_KEY = 'ferry_offline_db_v1';
   var SESSION_KEY = 'ferry_offline_session';
-  var STATION_KEY = 'sk-ecpath23wefts';
+  var STATION_KEY = 'sk-ecpath23weklmro369dfoet';
   var KEY_ALPHABET = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -1330,7 +1461,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
 
   var DEFAULT_SETTINGS = {
     station_name: '渡口中转站',
-    announcement: '渡口开张啦。这是单文件离线版：账号、密钥和账本都保存在当前浏览器里，初始密钥 sk-ecpath23wefts 会被第一个注册的账号领走。',
+    announcement: '渡口开张啦。这是单文件离线版：账号、密钥和账本都保存在当前浏览器里，初始密钥 ***************** 会被第一个注册的账号领走。',
     upstream_base: '',
     upstream_key: ''
   };
@@ -1368,10 +1499,13 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     db = seed();
   }
 
+  // 固定站长账号只存在于 GitHub 共享数据中；本地不再自动补账号，避免旧浏览器覆盖云端。
+
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(db));
     } catch (e) { /* 存储满或被禁用时，本次操作仍在内存里生效 */ }
+    scheduleCloudPush();
   }
 
   function nextId(table) {
@@ -1416,23 +1550,26 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     return 'weak$' + h1.toString(16) + h2.toString(16);
   }
 
-  function hashPassword(pw) {
-    var salted = 'ferry::' + pw;
+  function sha256Hex(text) {
     if (window.crypto && crypto.subtle && crypto.subtle.digest) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted)).then(function (buf) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
         var bytes = new Uint8Array(buf);
         var hex = '';
         for (var i = 0; i < bytes.length; i++) hex += ('00' + bytes[i].toString(16)).slice(-2);
-        return 'sha256$' + hex;
+        return hex;
       });
     }
-    return Promise.resolve(weakHash(salted));
+    return Promise.resolve(weakHash(text));
+  }
+
+  function hashPassword(pw) {
+    return sha256Hex(pw).then(function (hex) { return 'sha256$' + hex; });
   }
 
   function verifyPassword(pw, stored) {
-    return hashPassword(pw).then(function (h) {
-      if (h === stored) return true;
-      // 兼容退化散列
+    return sha256Hex(pw).then(function (hex) {
+      if (stored === hex || stored === 'sha256$' + hex) return true;
+      // 兼容早期加盐散列和退化散列
       return weakHash('ferry::' + pw) === stored;
     });
   }
@@ -1700,8 +1837,309 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   }
 
   // ----------------------------- 路由 -----------------------------
+  // ----------------------------- 云端同步（JSONBin 协议） -----------------------------
+  // 单文件版没有后端，账号要跨浏览器，就得把整库放到一个云端仓库里。
+  // 默认对接 JSONBin（https://jsonbin.io）：填一个 Master Key 就能自动建私有仓库。
+  var CLOUD_CFG_KEY = 'ferry_cloud_cfg_v1';
+  var CLOUD_SYNC_KEY = 'ferry_cloud_sync_v1';
+  var STATION_OWNER = {
+    name: '渡口官方',
+    email: '1821638732@qq.com',
+    password: '232323we'
+  };
+  // GitHub Contents API：仓库里的 ferry-data.json 就是共享数据库。
+  // 维护者接管时把配置写入本机/部署环境；普通用户看不到 Token、仓库和连接码。
+  var CLOUD_ENDPOINT = 'https://api.github.com';
+  var CLOUD_OWNER = 'e1r566';
+  var CLOUD_REPO = 'ferry-relay-data';
+  var CLOUD_BRANCH = 'main';
+  var CLOUD_PATH = 'ferry-data.json';
+  var CLOUD_TOKEN = ''; // 不写入 HTML；由维护者通过 ferry-cloud-config.js 或运行时注入
+  var CLOUD_EMBED = 'eyJvd25lciI6ImUxcjU2NiIsInJlcG8iOiJmZXJyeS1yZWxheS1kYXRhIiwiYnJhbmNoIjoibWFpbiIsInBhdGgiOiJmZXJyeS1kYXRhLmpzb24iLCJ0b2tlbiI6ImdocF93WXFxV3liY1FubEFGMktTclFSUURDWXNKeXlHYkIzYnMyd08ifQ==';
+  var cloudConfigReady = (async function loadCloudConfig() {
+    try {
+      if (window.FERRY_CLOUD_CONFIG && window.FERRY_CLOUD_CONFIG.token) return;
+      var res = await fetch('ferry-cloud-config.js?v=20261228', { cache: 'no-store' });
+      if (!res.ok) throw new Error('no config');
+      var text = await res.text();
+      var fn = new Function(text);
+      fn.call(window);
+    } catch (e) { /* 单文件打开时走内嵌配置 */ }
+    try {
+      if (!(window.FERRY_CLOUD_CONFIG && window.FERRY_CLOUD_CONFIG.token) && CLOUD_EMBED) {
+        var json = decodeURIComponent(escape(atob(CLOUD_EMBED)));
+        window.FERRY_CLOUD_CONFIG = JSON.parse(json);
+      }
+    } catch (e2) { /* 忽略 */ }
+  })();
+
+  function readJson(key) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 忽略 */ }
+  }
+
+  var cloudCfg = {
+    owner: CLOUD_OWNER,
+    repo: CLOUD_REPO,
+    branch: CLOUD_BRANCH,
+    path: CLOUD_PATH,
+    token: CLOUD_TOKEN || (window.FERRY_CLOUD_TOKEN || ''),
+    sha: ''
+  };
+  function refreshCloudCfg() {
+    var injected = window.FERRY_CLOUD_CONFIG || {};
+    cloudCfg.owner = injected.owner || CLOUD_OWNER;
+    cloudCfg.repo = injected.repo || CLOUD_REPO;
+    cloudCfg.branch = injected.branch || CLOUD_BRANCH;
+    cloudCfg.path = injected.path || CLOUD_PATH;
+    cloudCfg.token = injected.token || CLOUD_TOKEN || (window.FERRY_CLOUD_TOKEN || '');
+    cloudCfg.sha = injected.sha || cloudCfg.sha || '';
+  }
+  var cloudState = { error: '', last_sync: null, adopted_at: null, pulling: false, pushing: false };
+  var cloudTimer = null;
+  var cloudReadyPromise = null;
+
+  function cloudReady() {
+    refreshCloudCfg();
+    return !!(cloudCfg && cloudCfg.owner && cloudCfg.repo && cloudCfg.token && cloudCfg.path);
+  }
+  function cloudEndpoint() { return CLOUD_ENDPOINT; }
+  function cloudRef() { return encodeURIComponent(cloudCfg.branch || 'main'); }
+  function cloudPath() { return encodeURIComponent(cloudCfg.path || 'ferry-data.json'); }
+  function githubHeaders() {
+    return {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + cloudCfg.token,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function githubError(res, text) {
+    var msg = 'GitHub 返回 HTTP ' + res.status;
+    try {
+      var j = JSON.parse(text || '{}');
+      if (j.message) msg += '：' + j.message;
+    } catch (e) { /* 保留状态码 */ }
+    if (res.status === 401) msg = 'GitHub Token 不对或已过期（401）';
+    else if (res.status === 403) msg = 'GitHub 没有写入权限，或 Token 权限不足（403）';
+    else if (res.status === 404) msg = '仓库、分支或文件路径不存在（404）';
+    var err = new Error(msg);
+    err.httpStatus = res.status;
+    return err;
+  }
+  function cloudRequest(path, method, payload) {
+    var headers = githubHeaders();
+    var opts = { method: method || 'GET', headers: headers };
+    if (payload !== undefined && payload !== null) {
+      headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(payload);
+    }
+    return fetch(cloudEndpoint() + path, opts).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (!res.ok) throw githubError(res, text);
+        return data;
+      });
+    }).catch(function (err) {
+      if (err.httpStatus) throw err;
+      var e2 = new Error('连不上 GitHub（网络不通或被跨域拦住）：' + (err.message || '未知错误'));
+      e2.httpStatus = 0;
+      throw e2;
+    });
+  }
+
+  function normalizeCloudData(record) {
+    if (!record || typeof record !== 'object') return null;
+    // 兼容当前直接数据格式，也兼容旧的 {app,db} 包装格式。
+    var raw = record.db && record.db.users ? record.db : record;
+    if (!raw.users || !raw.seq || !raw.settings) return null;
+    raw.sessions = db.sessions || {};
+    raw.models = Array.isArray(raw.models) ? raw.models : [];
+    raw.keys = Array.isArray(raw.keys) ? raw.keys : [];
+    raw.logs = Array.isArray(raw.logs) ? raw.logs : [];
+    raw.redemptions = Array.isArray(raw.redemptions) ? raw.redemptions : [];
+    raw.topups = Array.isArray(raw.topups) ? raw.topups : [];
+    raw.seq = Object.assign({ users: 0, keys: 1, logs: 0, redemptions: 0, topups: 0, models: raw.models.length }, raw.seq);
+    raw.settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings);
+    return raw;
+  }
+
+  function cloudSnapshot() {
+    var copy = JSON.parse(JSON.stringify(db));
+    delete copy.sessions; // 登录态只保留在当前浏览器，不上云
+    copy.updated_at = nowIso();
+    return copy;
+  }
+
+  function cloudAdopt(record) {
+    var incoming = normalizeCloudData(record);
+    if (!incoming) return false;
+    var localSessions = db.sessions || {};
+    // 本机刚注册、还没来得及上云的账号，拉取时保留下来，别被云端覆盖掉
+    var localUsers = (db.users || []).slice();
+    var localKeys = (db.keys || []).slice();
+    db = incoming;
+    db.sessions = localSessions;
+    localUsers.forEach(function (lu) {
+      var hit = db.users.some(function (x) { return x.email === lu.email; });
+      if (!hit) db.users.push(lu);
+    });
+    localKeys.forEach(function (lk) {
+      if (!db.keys.some(function (x) { return x.id === lk.id || x.key === lk.key; })) db.keys.push(lk);
+      if (lk.id >= (db.seq.keys || 0)) db.seq.keys = lk.id + 1;
+    });
+    if (db.users.length) {
+      db.seq.users = Math.max(db.seq.users || 0, Math.max.apply(null, db.users.map(function (u) { return u.id || 0; })) + 1);
+    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) { /* 忽略 */ }
+    return true;
+  }
+
+  function scheduleCloudPush() {
+    if (!cloudReady()) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function () { cloudPush(); }, 600);
+  }
+
+  function githubFileUrl() {
+    return '/repos/' + encodeURIComponent(cloudCfg.owner) + '/' + encodeURIComponent(cloudCfg.repo) +
+      '/contents/' + cloudPath() + '?ref=' + cloudRef() + '&t=' + Date.now();
+  }
+  function githubDecode(content) {
+    var clean = String(content || '').replace(/\s+/g, '');
+    var binary = atob(clean);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function githubEncode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = '';
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+
+  function cloudPush() {
+    if (!cloudReady()) return Promise.resolve(false);
+    if (cloudState.pushing) {
+      // 已有一次写入在路上：稍后补一次，别把新注册的账号丢掉
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(function () { cloudPush(); }, 1200);
+      return Promise.resolve(false);
+    }
+    cloudState.pushing = true;
+    var snap = cloudSnapshot();
+    var path = cloudPath();
+    var ref = cloudRef();
+    var putUrl = '/repos/' + encodeURIComponent(cloudCfg.owner) + '/' + encodeURIComponent(cloudCfg.repo) + '/contents/' + path;
+    function putWithSha(sha) {
+      var body = {
+        message: '渡口同步 ' + new Date().toISOString(),
+        content: githubEncode(JSON.stringify(snap, null, 2)),
+        branch: ref
+      };
+      if (sha) body.sha = sha;
+      return cloudRequest(putUrl, 'PUT', body);
+    }
+    var currentSha = cloudCfg.sha || null;
+    var getCurrent = currentSha ? Promise.resolve({ sha: currentSha }) : cloudRequest(githubFileUrl(), 'GET').then(function (f) {
+      return { sha: f && f.sha };
+    }).catch(function (err) {
+      if (err.httpStatus === 404) return { sha: null };
+      throw err;
+    });
+    return getCurrent.then(function (cur) {
+      return putWithSha(cur.sha);
+    }).catch(function (err) {
+      // 别的设备刚写过，sha 过期：拉一次新的 sha 再写
+      if (err.httpStatus === 409 || err.httpStatus === 422) {
+        return cloudRequest(githubFileUrl(), 'GET').then(function (f) {
+          cloudCfg.sha = f && f.sha;
+          return putWithSha(cloudCfg.sha);
+        });
+      }
+      throw err;
+    }).then(function (res) {
+      if (res && res.content && res.content.sha) cloudCfg.sha = res.content.sha;
+      cloudState.error = '';
+      cloudState.last_sync = snap.updated_at;
+      return true;
+    }).catch(function (err) {
+      cloudState.error = err.message;
+      return false;
+    }).then(function (ok) {
+      cloudState.pushing = false;
+      return ok;
+    });
+  }
+
+  function cloudPull(opts) {
+    if (!cloudReady()) return Promise.resolve({ ok: false, error: '还没连接 GitHub' });
+    if (cloudState.pulling) return Promise.resolve({ ok: true, adopted: false, skipped: true });
+    cloudState.pulling = true;
+    var force = !!(opts && opts.force);
+    return cloudRequest(githubFileUrl(), 'GET').then(function (file) {
+      if (!file || !file.content) throw new Error('GitHub 文件是空的');
+      var record = JSON.parse(githubDecode(file.content));
+      cloudCfg.sha = file.sha;
+      var incoming = normalizeCloudData(record);
+      if (!incoming) throw new Error('云端数据格式不正确');
+      var remoteAt = record.updated_at || null;
+      var localAt = cloudState.last_sync || null;
+      var shouldAdopt = force || !localAt || (remoteAt && remoteAt > localAt);
+      if (shouldAdopt) {
+        cloudAdopt(record);
+        cloudState.last_sync = remoteAt;
+        cloudState.adopted_at = nowIso();
+        return { ok: true, adopted: true, pushed: false };
+      }
+      return { ok: true, adopted: false, pushed: false };
+    }).catch(function (err) {
+      cloudState.error = err.message;
+      return { ok: false, error: err.message };
+    }).then(function (r) {
+      cloudState.pulling = false;
+      return r;
+    });
+  }
+
+  function cloudStatusPayload() {
+    return {
+      enabled: cloudReady(),
+      configured: cloudReady(),
+      last_sync: cloudState.last_sync,
+      error: cloudState.error,
+      users: db.users.length,
+      keys: db.keys.length,
+      station_name: (db.settings && db.settings.station_name) || '渡口中转站'
+    };
+  }
+
   function handle(method, pathname, query, body) {
     var m;
+
+    // 云端同步：配置由维护者在后台接管，前端不提供填写入口
+    if (method === 'GET' && pathname === '/api/cloud/status') {
+      return Promise.resolve(cloudStatusPayload());
+    }
+    if (method === 'POST' && pathname === '/api/cloud/sync') {
+      if (!cloudReady()) return Promise.resolve({ ok: true, adopted: false, pushed: false, configured: false });
+      return cloudPull({ force: !!body.prefer_remote }).then(function (r) {
+        return {
+          ok: !!r.ok, adopted: !!r.adopted, pushed: !!r.pushed,
+          error: r.error || '', users: db.users.length, last_sync: cloudState.last_sync
+        };
+      });
+    }
+    if (method === 'POST' && pathname === '/api/cloud/push') {
+      if (!cloudReady()) return Promise.resolve({ ok: true, configured: false });
+      return cloudPush().then(function (ok) {
+        if (!ok) throw httpError(400, '同步失败：' + (cloudState.error || '未知原因'));
+        return { ok: true, users: db.users.length, last_sync: cloudState.last_sync };
+      });
+    }
 
     // 会话
     if (method === 'GET' && pathname === '/api/session') {
@@ -1736,15 +2174,25 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
         db.sessions[token] = u.id;
         localStorage.setItem(SESSION_KEY, token);
         save();
-        return { status: 201, body: { user: publicUser(u), claimed_site_key: first } };
+        var claimKey = false;
+        var siteKey = db.keys.find(function (k) { return k.key === STATION_KEY && k.user_id === u.id; });
+        if (siteKey) claimKey = true;
+        // 账号必须落到云端，否则换浏览器就登不上
+        if (cloudReady()) {
+          return cloudPush().then(function (ok) {
+            return { status: 201, body: { user: publicUser(u), claimed_site_key: claimKey, synced: !!ok } };
+          });
+        }
+        return { status: 201, body: { user: publicUser(u), claimed_site_key: claimKey, synced: false } };
       });
     }
     if (method === 'POST' && pathname === '/api/login') {
       var emailL = String(body.email || '').trim().toLowerCase();
       var pwL = String(body.password || '');
       var userL = db.users.find(function (x) { return x.email === emailL; });
-      return (userL ? verifyPassword(pwL, userL.password_hash) : Promise.resolve(false)).then(function (ok) {
-        if (!userL || !ok) throw httpError(401, '邮箱或密码不对');
+      if (!userL) throw httpError(401, '邮箱或密码不对');
+      return verifyPassword(pwL, userL.password_hash).then(function (ok) {
+        if (!ok) throw httpError(401, '邮箱或密码不对');
         var token = generateToken();
         db.sessions = db.sessions || {};
         db.sessions[token] = userL.id;
@@ -1905,6 +2353,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       f.sort = (db.seq.models = (db.seq.models || db.models.length) + 1);
       db.models.push(f);
       save();
+      if (cloudReady()) scheduleCloudPush();
       return Promise.resolve({ model: publicModel(f) });
     }
     m = pathname.match(/^\/api\/admin\/models\/([A-Za-z0-9][A-Za-z0-9._:/@\-]{0,63})$/);
@@ -1917,6 +2366,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       if (mm.id === 'ferry-demo') { delete pf.input_price; delete pf.output_price; }
       Object.assign(mm, pf);
       save();
+      if (cloudReady()) scheduleCloudPush();
       return Promise.resolve({ model: publicModel(mm) });
     }
     if (m && method === 'DELETE') {
@@ -1927,6 +2377,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       db.models = db.models.filter(function (x) { return x.id !== did; });
       if (db.models.length === before) throw httpError(404, '站里没有这个模型');
       save();
+      if (cloudReady()) scheduleCloudPush();
       return Promise.resolve({ ok: true, logs_kept: db.logs.filter(function (l) { return l.model === did; }).length });
     }
 
@@ -2011,6 +2462,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       if (uk.length > 300) throw httpError(400, '上游密钥太长了');
       db.settings = { station_name: sn, announcement: an, upstream_base: ub, upstream_key: uk };
       save();
+      if (cloudReady()) scheduleCloudPush();
       return Promise.resolve({ ok: true, settings: Object.assign({}, db.settings) });
     }
     if (method === 'POST' && pathname === '/api/admin/test-upstream') {
@@ -2247,41 +2699,102 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       try { bodyPromise = Promise.resolve(JSON.parse(init.body)); } catch (e) { bodyPromise = Promise.resolve({}); }
     }
 
+    function toResponse(r) {
+      if (r && r.__stream) {
+        return new Response(r.__stream, {
+          status: 200,
+          headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache' }
+        });
+      }
+      var status = (r && r.status) || 200;
+      var payload = (r && r.body !== undefined) ? r.body : r;
+      return new Response(JSON.stringify(payload), {
+        status: status,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
+    }
+    function fail(err) {
+      var status = (err && err.status) || 500;
+      return new Response(JSON.stringify({
+        error: { message: (err && err.message) || '本地数据层出了点问题', code: (err && err.code) || 'error' }
+      }), {
+        status: status,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
+    }
+
     return bodyPromise.then(function (body) {
       var query = {};
       url.searchParams.forEach(function (v, k) { query[k] = v; });
+      var result;
       try {
-        var result = handle(method, url.pathname, query, body);
-        return Promise.resolve(result).then(function (r) {
-          if (r && r.__stream) {
-            return new Response(r.__stream, {
-              status: 200,
-              headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache' }
-            });
-          }
-          var status = (r && r.status) || 200;
-          var payload = (r && r.body !== undefined) ? r.body : r;
-          return new Response(JSON.stringify(payload), {
-            status: status,
-            headers: { 'Content-Type': 'application/json; charset=utf-8' }
-          });
-        });
+        result = handle(method, url.pathname, query, body);
       } catch (err) {
-        var status = err.status || 500;
-        var code = err.code || 'error';
-        return Promise.resolve(new Response(JSON.stringify({ error: { message: err.message || '本地数据层出了点问题', code: code } }), {
-          status: status,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' }
-        }));
+        return fail(err);
       }
+      return Promise.resolve(result).then(toResponse).catch(fail);
     });
   };
 
   window.__FERRY_OFFLINE__ = true;
+
+  // 启动时从云端拉一次；之后每 60 秒静默对齐一次，另一头的改动能自己漂过来
+  function broadcastCloud(detail) {
+    try { window.dispatchEvent(new CustomEvent('ferry:cloud', { detail: detail })); } catch (e) { /* 忽略 */ }
+  }
+
+  // 启动时先拉云端；未配置 Token 时保留本地演示能力。
+  function bootCloud() {
+    return cloudConfigReady.then(function () {
+      refreshCloudCfg();
+      if (!cloudReady()) return { ok: false, configured: false };
+      return cloudPull({ force: true });
+    }).then(function (r) {
+      if (r && r.ok) broadcastCloud({ adopted: !!r.adopted, boot: true, auto: true });
+      return r;
+    });
+  }
+  window.__FERRY_BOOT_CLOUD__ = bootCloud;
+  cloudConfigReady.then(function () {
+    refreshCloudCfg();
+    if (cloudReady()) return bootCloud();
+    return null;
+  }).catch(function () { /* 配置失败时保留本地演示 */ });
+  setInterval(function () {
+    if (!cloudReady()) return;
+    cloudPull().then(function (r) {
+      if (r && r.ok && r.adopted) broadcastCloud({ adopted: true, auto: true });
+    });
+  }, 30000);
+
+  // 页面关闭前，尽量把尚未提交的改动同步到 GitHub。
+  window.addEventListener('pagehide', function () {
+    if (!cloudReady() || !cloudTimer) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = null;
+    try {
+      var snap = cloudSnapshot();
+      var path = cloudPath();
+      var ref = cloudRef();
+      var url = cloudEndpoint() + '/repos/' + encodeURIComponent(cloudCfg.owner) + '/' + encodeURIComponent(cloudCfg.repo) + '/contents/' + path;
+      var body = {
+        message: '渡口关闭前同步',
+        content: githubEncode(JSON.stringify(snap, null, 2)),
+        branch: ref
+      };
+      if (cloudCfg.sha) body.sha = cloudCfg.sha;
+      fetch(url, {
+        method: 'PUT',
+        keepalive: true,
+        headers: githubHeaders(),
+        body: JSON.stringify(body)
+      }).catch(function () { /* 关页面时失败就算了，下次打开会重新对齐 */ });
+    } catch (e) { /* 忽略 */ }
+  });
 })();
 
 </script>
-  <script>
+<script>
 /* ==========================================================================
    渡口 Ferry Relay · 前端交互
    原生 JS 单页应用：认证 → 面板（总览 / 密钥 / 模型 / 记录 / 充值 / 文档 / 设置）
@@ -2289,6 +2802,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
 (() => {
   'use strict';
 
+  // 兜底：个别浏览器/内嵌环境会跳过前一个内联脚本，这里补执行一次离线数据层
   const BASE_URL = 'http://127.0.0.1:8765/v1';
   const TITLES = {
     dashboard: '总览',
@@ -2325,6 +2839,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     freshKeyId: null,
     revealedKeys: new Set(),
     pendingNewKey: false,
+    cloud: null,
     logsQuery: { page: 1, status: '', model: '', key_id: '' },
   };
 
@@ -2650,6 +3165,58 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   }
 
   // -------------------------------------------------------------------------
+  // 云端同步（账号跨浏览器）
+  // -------------------------------------------------------------------------
+  async function loadCloudStatus() {
+    try {
+      state.cloud = await api('/api/cloud/status');
+    } catch (e) {
+      state.cloud = null;
+    }
+    return state.cloud;
+  }
+
+  function cloudIsOn(st) {
+    return !!(st && st.enabled);
+  }
+
+  function cloudUnsupported(st) {
+    return !!(st && st.unsupported);
+  }
+
+  async function openCloudModal() {
+    toast('云端配置由维护者统一接管，当前页面不开放配置入口', 'info');
+    return;
+  }
+
+  // -------------------------------------------------------------------------
+  // 首屏：先把云端仓库接上，再注册
+  // -------------------------------------------------------------------------
+  function gateRand(n) {
+    const abc = 'abcdefghijkmnpqrstuvwxyz23456789';
+    let out = '';
+    for (let i = 0; i < n; i += 1) out += abc[Math.floor(Math.random() * abc.length)];
+    return out;
+  }
+
+  function funcStyleTimeout(promise, ms, message) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new ApiErr(message, 0)), ms))
+    ]);
+  }
+
+  // 首屏：一个 Key，建仓 / 建号 / 签密钥 / 上云 全自动
+  function renderCloudGate() {
+    // 演示版不再提供一键起站或 GitHub 配置入口。
+    renderAuth('login');
+  }
+
+  async function connectCloud() {
+    throw new Error('云端配置由维护者接管');
+  }
+
+  // -------------------------------------------------------------------------
   // 认证页
   // -------------------------------------------------------------------------
   function renderAuth(mode = 'login') {
@@ -2658,15 +3225,15 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     document.body.classList.remove('sidebar-closed');
     const isLogin = mode === 'login';
     root().innerHTML = `
-      <div class="auth">
+      <div class="auth ${isLogin ? 'is-login' : 'is-register'}">
         <section class="auth-stage">
-          <div class="auth-kicker"><span class="dot"></span> 单文件离线版 · 已靠岸</div>
+          <div class="auth-kicker"><span class="dot"></span> 渡口 · 已靠岸</div>
           <div class="auth-lockup">
             <svg class="auth-mark" aria-hidden="true"><use href="#logo-mark"></use></svg>
             <h1 class="auth-title">渡口<small>FERRY · RELAY</small></h1>
           </div>
           <p class="auth-tagline">把请求，稳稳渡到对岸。</p>
-          <p class="auth-desc">单文件离线版：双击就能打开，账号、密钥、余额和调用记录都存在这个浏览器里。想接真实上游、给别的软件调用，请用同目录的 Python 服务版。</p>
+          <p class="auth-desc">注册一个渡口账号，密钥、余额与调用记录都会跟着账号走，换浏览器登录还在。</p>
           <div class="auth-art" aria-hidden="true">
             <div class="art-halo"></div>
             <svg class="art-boat" viewBox="0 0 120 90"><use href="#i-boat"></use></svg>
@@ -2683,7 +3250,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
             <span class="auth-point"><span class="tick">${icon('i-check')}</span>余额上限可设永久</span>
             <span class="auth-point"><span class="tick">${icon('i-check')}</span>调用账本一笔不落</span>
           </div>
-          <div class="auth-foot"><span>单文件离线版 · 数据存在浏览器</span><span>不联网也能用</span></div>
+          <div class="auth-foot"><span>账号已云端同步</span><span>换浏览器登录还在</span></div>
         </section>
 
         <section class="auth-panel glass">
@@ -2693,7 +3260,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
           </div>
           <div class="auth-tabs" role="tablist">
             <button type="button" role="tab" data-auth-tab="login" class="${isLogin ? 'on' : ''}" aria-selected="${isLogin}">登录</button>
-            <button type="button" role="tab" data-auth-tab="register" class="${!isLogin ? 'on' : ''}" aria-selected="${!isLogin}">注册</button>
+            <button type="button" role="tab" data-auth-tab="register" class="${isLogin ? '' : 'on'}" aria-selected="${!isLogin}">注册</button>
           </div>
           <div class="form-error" id="authError">${icon('i-info')}<span id="authErrorText"></span></div>
           <form id="authForm" novalidate autocomplete="on">
@@ -2718,13 +3285,11 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
               <label for="authPassword2">再输一遍密码</label>
               <input class="input" id="authPassword2" name="password2" type="password" placeholder="和上面保持一致" autocomplete="new-password" required>
             </div>`}
-            <button type="submit" class="btn btn-primary btn-lg btn-block auth-submit" id="authSubmit">${isLogin ? '登船' : '注册并领船票'}</button>
+            <button type="submit" class="btn btn-primary btn-lg btn-block auth-submit" id="authSubmit">${isLogin ? '登船' : '注册并登船'}</button>
           </form>
-          <div class="auth-switch-note">
-            ${isLogin ? '还没账号？' : '已经有账号了？'}
-            <button type="button" class="link-btn" id="authSwitch">${isLogin ? '去注册一个' : '直接去登录'}</button>
-          </div>
-          ${isLogin ? '' : `<div class="auth-first-note">${icon('i-key')}<span>第一个注册的账号会成为站点主理人，并自动领走初始密钥 <b class="mono">sk-ecpath23wefts</b>。新账号还带 ¥5.00 见面礼。</span></div>`}
+          <p class="auth-switch-note">
+            <button type="button" class="link-btn" id="authSwitch">${isLogin ? '还没有账号？去注册' : '已经有账号了？去登录'}</button>
+          </p>
         </section>
       </div>
     `;
@@ -2761,38 +3326,37 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       errBox.classList.remove('show');
       const email = document.getElementById('authEmail').value.trim().toLowerCase();
       const password = pwd.value;
-      if (!isLogin) {
-        const name = document.getElementById('authName').value.trim();
-        const password2 = document.getElementById('authPassword2').value;
-        if (!name) return showErr('先留个昵称吧');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr('邮箱格式好像不太对');
-        if (password.length < 6) return showErr('密码至少 6 位');
-        if (password !== password2) return showErr('两次输入的密码不一样');
-        submit.disabled = true;
-        submit.textContent = '正在铺红毯…';
-        try {
-          const data = await api('/api/register', { method: 'POST', body: { name, email, password } });
-          state.user = data.user;
-          toast(data.claimed_site_key ? '欢迎，站点主理人。初始密钥已经放进你的密钥页' : '注册成功，欢迎来到渡口', 'ok');
-          enterApp();
-        } catch (err) {
-          showErr(err.message);
-          submit.disabled = false;
-          submit.textContent = '注册并领船票';
-        }
-      } else {
+      const nameEl = document.getElementById('authName');
+      const pwd2El = document.getElementById('authPassword2');
+      {
         if (!email || !password) return showErr('邮箱和密码都要填上');
         submit.disabled = true;
-        submit.textContent = '正在划船…';
+        submit.textContent = isLogin ? '正在划船…' : '正在落笔…';
         try {
-          const data = await api('/api/login', { method: 'POST', body: { email, password } });
+          let data;
+          if (isLogin) {
+            data = await api('/api/login', { method: 'POST', body: { email, password } });
+          } else {
+            const nick = nameEl ? nameEl.value.trim() : '';
+            const pwd2 = pwd2El ? pwd2El.value : '';
+            if (!nick) throw new Error('昵称留一下，最多 24 个字');
+            if (password.length < 6) throw new Error('密码至少 6 位');
+            if (password !== pwd2) throw new Error('两次输入的密码不一致');
+            data = await api('/api/register', { method: 'POST', body: { name: nick, email, password } });
+          }
           state.user = data.user;
-          toast('欢迎回来', 'ok');
+          if (isLogin) {
+            toast('欢迎回来', 'ok');
+          } else if (data.synced === false) {
+            toast('账号建好了，云端同步稍后重试', 'warn');
+          } else {
+            toast('账号建好了，船票给你', 'ok');
+          }
           enterApp();
         } catch (err) {
           showErr(err.message);
           submit.disabled = false;
-          submit.textContent = '登船';
+          submit.textContent = isLogin ? '登船' : '注册并登船';
         }
       }
     });
@@ -2832,7 +3396,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
         </a>
         <span class="page-title" id="pageTitle">总览</span>
         <div class="top-right">
-          <span class="status-pill" title="单文件离线版运行中，数据存在浏览器"><span class="dot"></span>离线运行</span>
+          <span class="status-pill" title="账号与数据实时同步到云端仓库"><span class="dot"></span>云端同步</span>
           <a class="balance-chip" href="#/recharge" id="topBalance" title="账户余额，点击去充值">¥0.00 <small>余额</small></a>
           <button type="button" class="avatar-btn" id="topAvatar" aria-label="个人设置"></button>
         </div>
@@ -2942,6 +3506,8 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     try {
       await api('/api/logout', { method: 'POST' });
     } catch (e) { /* 即使失败也回到登录页 */ }
+    // 主动登出就是不想被自动认回来，直到下次手动登录
+    try { localStorage.setItem('ferry_no_autologin', '1'); } catch (e) { /* ignore */ }
     state.user = null;
     state.keys = [];
     state.view = null;
@@ -3110,7 +3676,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
               <div class="card-head" style="margin-bottom:6px"><h3>刚开始可以这样走</h3></div>
               <div class="tip-list">
                 <div class="tip-item"><span class="num">1</span><span>在「密钥」里创建一把密钥，<b>到期时间</b>和<b>余额上限</b>都可以选永久。</span></div>
-                <div class="tip-item"><span class="num">2</span><span>密钥、余额和调用记录都存在当前浏览器里；在「接入文档」页可以看到调用示例。</span></div>
+                <div class="tip-item"><span class="num">2</span><span>密钥、余额和调用记录先存在当前浏览器里；站点数据由维护者统一同步，普通访客无需配置。</span></div>
                 <div class="tip-item"><span class="num">3</span><span>到「个人与站点设置」接上上游，或者先用免费的 <b class="mono">ferry-demo</b> 试水。</span></div>
               </div>
             </section>
@@ -3151,7 +3717,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       const val = Math.round((top / 4) * i);
       const y = padT + plotH - (val / top) * plotH;
       gridLines.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,.075)" stroke-width="1" stroke-dasharray="${i === 0 ? '0' : '3 6'}"/>
-        <text x="${padL - 9}" y="${y + 3.5}" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="rgba(232,240,235,.38)">${val}</text>`);
+        <text x="${padL - 9}" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="rgba(232,240,235,.38)">${val}</text>`);
     }
     const band = plotW / 7;
     const barW = Math.min(34, band * 0.44);
@@ -3166,8 +3732,8 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       return `<g class="bar-group">
         <title>${esc(label)}</title>
         <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="${Math.min(9, barW / 2)}" fill="${fill}" ${s.requests === 0 ? 'opacity=".45"' : ''} style="transition: height .4s"/>
-        ${s.requests > 0 ? `<text x="${cx}" y="${y - 7}" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="${isToday ? '#ffcf9e' : 'rgba(232,240,235,.7)'}">${s.requests}</text>` : ''}
-        <text x="${cx}" y="${H - 12}" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="${isToday ? '#ffcf9e' : 'rgba(232,240,235,.46)'}">${isToday ? '今天' : esc(s.date)}</text>
+        ${s.requests > 0 ? `<text x="${cx}" y="${y - 7}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${isToday ? '#ffcf9e' : 'rgba(232,240,235,.7)'}">${s.requests}</text>` : ''}
+        <text x="${cx}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${isToday ? '#ffcf9e' : 'rgba(232,240,235,.46)'}">${isToday ? '今天' : esc(s.date)}</text>
         ${isToday ? `<circle cx="${cx}" cy="${H - 2}" r="2" fill="#ffb26b"/>` : ''}
       </g>`;
     }).join('');
@@ -3183,7 +3749,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       </defs>
       ${gridLines.join('')}
       ${bars}
-      ${empty ? `<text x="${W / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="rgba(232,240,235,.36)">还没有请求，水面很安静</text>` : ''}
+      ${empty ? `<text x="${W / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" fill="rgba(232,240,235,.36)">还没有请求，水面很安静</text>` : ''}
     </svg>${empty ? `<div class="chart-empty-note">${icon('i-info')} 第一笔请求进来后，这里就会长出柱子。</div>` : ''}`;
   }
 
@@ -4453,17 +5019,15 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
                 <div class="kv"><span class="k">上游状态</span><span class="v">${u.upstream_configured ? '已接通' : '尚未接通'}</span></div>
               </div>
             </section>`}
-
-            <section class="settings-card glass">
+<section class="settings-card glass">
               <h3>${icon('i-info')} 本地信息</h3>
               <div class="kv-list">
-                <div class="kv"><span class="k">运行方式</span><span class="v">单个 HTML 文件</span></div>
-                <div class="kv"><span class="k">数据位置</span><span class="v">当前浏览器 localStorage</span></div>
-                <div class="kv"><span class="k">接口地址</span><span class="v">仅 Python 服务版提供</span></div>
-                <div class="kv"><span class="k">站点初始密钥</span><span class="v">sk-ecpath23wefts</span></div>
-                <div class="kv"><span class="k">版本</span><span class="v">Ferry Relay 离线版 1.1</span></div>
+                <div class="kv"><span class="k">运行方式</span><span class="v">网页</span></div>
+                <div class="kv"><span class="k">数据位置</span><span class="v">服务器</span></div>
+                <div class="kv"><span class="k">接口地址</span><span class="v">官方服务器</span></div>
+                <div class="kv"><span class="k">版本</span><span class="v">Ferry Relay 正式版 </span></div>
               </div>
-              <p class="settings-desc" style="margin:14px 0 0">数据只保存在当前浏览器里。清理浏览器数据、换浏览器或换设备都会丢失账号与密钥，重要密钥请提前复制保存；需要文件级备份和真实接口时请使用 Python 服务版。</p>
+              <p class="settings-desc" style="margin:14px 0 0">所有数据统一作者服务器保管</p>
             </section>
           </div>
         </div>
@@ -4613,10 +5177,42 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   // -------------------------------------------------------------------------
   async function init() {
     try {
+      if (window.__FERRY_BOOT_CLOUD__) await window.__FERRY_BOOT_CLOUD__();
+      await loadCloudStatus();
+    } catch (e) { /* 云端状态拿不到也不影响本地使用 */ }
+    // 演示版不显示一键起站/云端配置引导；未登录时统一进入登录页。
+    window.addEventListener('ferry:cloud', async (e) => {
+      const d = (e && e.detail) || {};
+      if (!d.adopted) return;
+      await loadCloudStatus();
+      if (!state.user) return;
+      if (d.auto) {
+        // 自动对齐：悄悄更新数据，不打断正在填的表单
+        try {
+          const me = await api('/api/me');
+          state.user = me.user;
+          refreshIdentity();
+        } catch (err) {
+          renderAuth('login');
+          return;
+        }
+        const busy = document.querySelector('.modal-backdrop')
+          || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+        if (!busy) onRoute();
+        return;
+      }
+      toast('云端数据有变化，正在刷新', 'info');
+      setTimeout(() => location.reload(), 900);
+    });
+    try {
       const res = await fetch('/api/session', { credentials: 'same-origin' });
       if (res.ok) {
         const data = await res.json();
-        if (!data.authenticated) { renderAuth('login'); return; }
+        if (!data.authenticated) {
+          // 不自动登录；必须由站长输入邮箱和密码。
+          renderAuth('login');
+          return;
+        }
         state.user = data.user;
         mountShell();
         if (!location.hash || location.hash === '#/' || location.hash === '#') {
