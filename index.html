@@ -1432,9 +1432,9 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   </noscript>
   <script id="ferry-offline-layer">
 /*
- * 渡口 Ferry Relay — 单文件离线适配层
- * 用浏览器 localStorage 模拟 server.py 的 /api 与在线测试流式响应。
- * 只在离线单文件 HTML 中内联加载，必须在 app.js 之前执行。
+ * 渡口 Ferry Relay — 本地数据适配层
+ * 用浏览器 localStorage 模拟站点接口与在线测试流式响应。
+ * 本地数据层需在主程序之前执行。
  */
 (function () {
   'use strict';
@@ -1461,7 +1461,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
 
   var DEFAULT_SETTINGS = {
     station_name: '渡口中转站',
-    announcement: '渡口开张啦。这是单文件离线版：账号、密钥和账本都保存在当前浏览器里，初始密钥 ***************** 会被第一个注册的账号领走。',
+    announcement: '渡口开张啦。账号、密钥和账本会保存在当前浏览器中，初始密钥 ***************** 会被第一个注册的账号领走。',
     upstream_base: '',
     upstream_key: ''
   };
@@ -1540,7 +1540,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   }
   function generateToken() { return randFrom(KEY_ALPHABET, 40); }
 
-  // 离线版没有真正的密码学安全需求；优先 SHA-256，不可用时退化为简单散列。
+  // 本地演示环境优先使用 SHA-256，不可用时退化为简单散列。
   function weakHash(text) {
     var h1 = 0x811c9dc5, h2 = 0x1000193;
     for (var i = 0; i < text.length; i++) {
@@ -1606,11 +1606,11 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     if (snippet.length > 120) snippet = snippet.slice(0, 120) + '……';
     var reply;
     if (!snippet) {
-      reply = '你好，我是渡口本地演示模型。这是单文件离线版，注册、密钥、额度、到期时间、兑换码和调用记录都保存在你的浏览器里。';
+      reply = '你好，我是渡口本地演示模型。注册、密钥、额度、到期时间、兑换码和调用记录都会保存在你的浏览器里。';
     } else if (['你好', 'hello', 'hi', '在吗'].indexOf(snippet.toLowerCase()) >= 0) {
-      reply = '你好，我是渡口本地演示模型。\n\n我运行在这个 HTML 文件里，不联网也能回话。密钥、余额和日志都在当前浏览器本地记账；要对接真正的大模型并给其他软件调用，需要使用 Python 服务版。';
+      reply = '你好，我是渡口本地演示模型。\n\n当前可以直接体验基础对话，密钥、余额和日志会在当前浏览器中记账；接入真实模型后可用于正式调用。';
     } else {
-      reply = '我在渡口这头收到你的话了：\n\n「' + snippet + '」\n\n这条回复由离线演示模型生成，用来确认面板和记账链路是通的。';
+      reply = '我在渡口这头收到你的话了：\n\n「' + snippet + '」\n\n这条回复由本地演示模型生成，用来确认面板和记账链路是通的。';
     }
     var pt = messages.reduce(function (sum, m) {
       return sum + estimateTokens(messageText(m && m.content)) + 4;
@@ -1832,13 +1832,13 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       });
     }).catch(function (err) {
       if (err.status) throw err;
-      throw httpError(502, '浏览器直连上游失败（可能是跨域限制）：' + err.message + '。需要稳定转发请用 Python 服务版。');
+      throw httpError(502, '浏览器直连上游失败（可能是跨域限制）：' + err.message + '。可检查上游地址、密钥和跨域配置。');
     });
   }
 
   // ----------------------------- 路由 -----------------------------
   // ----------------------------- 云端同步（JSONBin 协议） -----------------------------
-  // 单文件版没有后端，账号要跨浏览器，就得把整库放到一个云端仓库里。
+  // 浏览器环境没有独立后端，账号跨浏览器同步时，可将整库放到云端仓库。
   // 默认对接 JSONBin（https://jsonbin.io）：填一个 Master Key 就能自动建私有仓库。
   var CLOUD_CFG_KEY = 'ferry_cloud_cfg_v1';
   var CLOUD_SYNC_KEY = 'ferry_cloud_sync_v1';
@@ -1864,7 +1864,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       var text = await res.text();
       var fn = new Function(text);
       fn.call(window);
-    } catch (e) { /* 单文件打开时走内嵌配置 */ }
+    } catch (e) { /* 本地打开时走内嵌配置 */ }
     try {
       if (!(window.FERRY_CLOUD_CONFIG && window.FERRY_CLOUD_CONFIG.token) && CLOUD_EMBED) {
         var json = decodeURIComponent(escape(atob(CLOUD_EMBED)));
@@ -2343,7 +2343,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
         models: db.models.slice().sort(function (a, b) { return a.sort - b.sort; }).map(publicModel),
         upstream_configured: !!(base && db.settings.upstream_key),
         upstream_host: host,
-        price_note: '站内展示为示例定价，单位：元 / 百万 tokens，实际以上游账单为准。离线版仅在浏览器直连上游时产生真实请求。'
+        price_note: '站内展示为示例定价，单位：元 / 百万 tokens，实际以上游账单为准。浏览器直连上游时会产生真实请求。'
       });
     }
     if (method === 'POST' && pathname === '/api/admin/models') {
@@ -2509,7 +2509,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
       return Promise.resolve({ status: 201, body: { redemptions: created } });
     }
 
-    throw httpError(404, '接口不存在（离线版未实现该路径：' + method + ' ' + pathname + '）');
+    throw httpError(404, '接口不存在（当前版本未实现该路径：' + method + ' ' + pathname + '）');
   }
 
   function ownedKey(u, id) {
@@ -2535,7 +2535,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     if (body.stream === true) {
       // 流式：校验通过后返回 SSE Response
       if (modelId !== 'ferry-demo' && (!db.settings.upstream_base || !db.settings.upstream_key)) {
-        throw httpError(503, '上游还没接通。离线版可在设置里直连支持浏览器跨域的上游，或先用 ferry-demo。');
+        throw httpError(503, '上游还没接通。可在设置里直连支持浏览器跨域的上游，或先用 ferry-demo。');
       }
       var stream = new ReadableStream({
         start: function (controller) {
@@ -2802,7 +2802,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
 (() => {
   'use strict';
 
-  // 兜底：个别浏览器/内嵌环境会跳过前一个内联脚本，这里补执行一次离线数据层
+  // 兜底：个别浏览器或内嵌环境会跳过前一个内联脚本，这里补执行一次本地数据层
   const BASE_URL = 'http://127.0.0.1:8765/v1';
   const TITLES = {
     dashboard: '总览',
@@ -3011,7 +3011,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     try {
       res = await fetch(path, init);
     } catch (e) {
-      throw new ApiErr('连不上本地服务，确认 server.py 还在跑', 0);
+      throw new ApiErr('暂时无法连接站点服务，请检查网络或刷新重试', 0);
     }
     const text = await res.text();
     let data = {};
@@ -3238,7 +3238,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
             <div class="art-halo"></div>
             <svg class="art-boat" viewBox="0 0 120 90"><use href="#i-boat"></use></svg>
             <div class="art-ticket">
-              <div class="ticket-row"><span>运行方式</span><b>单文件离线版</b></div>
+              <div class="ticket-row"><span>运行方式</span><b>浏览器直连</b></div>
               <div class="ticket-route"><span>你的应用</span><i></i>${icon('i-boat')}<i></i><span>模型</span></div>
               <div class="ticket-row"><span>随船行李</span><b>sk-••••••••</b></div>
               <span class="ticket-stamp">OPEN</span>
@@ -3435,7 +3435,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
           </span>
           ${icon('i-chev-right', 'icon-sm')}
         </button>
-        <button type="button" class="sidebar-logout" id="logoutBtn">${icon('i-out')} 下船（退出登录）</button>
+        <button type="button" class="sidebar-logout" id="logoutBtn">${icon('i-out')} 退出登录</button>
       </aside>
 
       <main class="main"><div class="main-inner"><div id="view"></div></div></main>
@@ -3503,17 +3503,30 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
   }
 
   async function doLogout() {
+    const btn = document.getElementById('logoutBtn');
+    if (btn) {
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+    }
     try {
       await api('/api/logout', { method: 'POST' });
-    } catch (e) { /* 即使失败也回到登录页 */ }
-    // 主动登出就是不想被自动认回来，直到下次手动登录
-    try { localStorage.setItem('ferry_no_autologin', '1'); } catch (e) { /* ignore */ }
+    } catch (e) { /* 即使接口失败，也清除本地登录状态 */ }
+    try {
+      localStorage.removeItem('ferry_offline_session');
+      localStorage.setItem('ferry_no_autologin', '1');
+      sessionStorage.removeItem('ferry_session');
+    } catch (e) { /* ignore */ }
     state.user = null;
     state.keys = [];
     state.view = null;
     closeModal();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     renderAuth('login');
-    toast('已经下船，下次见', 'info');
+    toast('已退出登录', 'info');
+    if (btn) {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -4579,7 +4592,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     const models = md.models || [];
     const siteKey = me.user.site_key ? me.user.site_key.key : '';
     const keyForSample = siteKey || 'sk-你的密钥';
-    // 离线单文件没有真实 HTTP 端口，这里仅作为接入示例展示
+    // 接入地址仅作为示例展示
     const displayBase = BASE_URL;
 
     const snippets = {
@@ -4656,7 +4669,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
             <section class="endpoint-block glass">
               <div class="ep-label">01 · BASE URL</div>
               <div class="ep-row"><span class="url">${esc(displayBase)}</span><button type="button" class="icon-btn sm" data-copy="${esc(displayBase)}" data-copy-label="Base URL 已复制" aria-label="复制 Base URL">${icon('i-copy', 'icon-sm')}</button></div>
-              <p class="ep-hint">兼容 OpenAI 的接口格式。<b>当前是单文件离线版，数据只存在这个浏览器里，这个地址仅作代码示例，不能被其他程序真正连接。</b>需要给 App 或其他设备调用时，请使用 Python 服务版（<span class="mono">python3 server.py</span>）。</p>
+              <p class="ep-hint">兼容 OpenAI 的接口格式。<b>当前接入地址仅作代码示例，实际调用以站点配置和服务部署为准。</b></p>
               <div class="ep-label" style="margin-top:18px">02 · API 密钥</div>
               ${keyRow}
             </section>
@@ -4980,7 +4993,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
               <h3>${icon('i-sliders')} 站点与上游
                 <span class="upstream-status ${site.upstream_base && site.upstream_key ? 'on' : 'off'}" id="upstreamPill">${site.upstream_base && site.upstream_key ? '已接通上游' : '尚未接通上游'}</span>
               </h3>
-              <p class="settings-desc">离线版可以让浏览器直接请求兼容 OpenAI 的上游，保存后立刻生效；但部分上游会因浏览器跨域策略（CORS）拦截请求，遇到拦截时请改用 Python 服务版。</p>
+              <p class="settings-desc">浏览器可以直接请求兼容 OpenAI 的上游，保存后立刻生效；部分上游可能因跨域策略（CORS）拦截请求，遇到拦截时可调整上游配置或使用服务端转发。</p>
               <div class="form-error" id="siteErr">${icon('i-info')}<span id="siteErrText"></span></div>
               <form id="siteForm" class="settings-form" novalidate>
                 <div class="field">
@@ -4995,7 +5008,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
                 <div class="field">
                   <label for="upBase">上游地址（Base URL）</label>
                   <input class="input mono" id="upBase" placeholder="https://openrouter.ai/api/v1" value="${esc(site.upstream_base || '')}" autocomplete="off" spellcheck="false">
-                  <span class="hint">OpenRouter 填 <span class="mono">https://openrouter.ai/api/v1</span>；DeepSeek 填 <span class="mono">https://api.deepseek.com/v1</span>。留空表示不接上游。离线网页由浏览器直连，OpenRouter 通常允许跨域，其他厂商若报网络错误多为 CORS 限制。</span>
+                  <span class="hint">OpenRouter 填 <span class="mono">https://openrouter.ai/api/v1</span>；DeepSeek 填 <span class="mono">https://api.deepseek.com/v1</span>。留空表示不接上游。浏览器直连时，OpenRouter 通常允许跨域；其他厂商若报网络错误，多为 CORS 限制。</span>
                 </div>
                 <div class="field">
                   <label for="upKey">上游密钥</label>
@@ -5226,7 +5239,7 @@ table.data tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
     } catch (e) {
       root().innerHTML = `<div class="boot">
         <svg class="boot-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
-        <p>连不上渡口，确认 server.py 还在跑</p>
+        <p>暂时无法连接渡口，请检查网络或刷新重试</p>
         <button type="button" class="btn btn-ghost" id="bootRetry">再喊一声</button>
       </div>`;
       const btn = document.getElementById('bootRetry');
